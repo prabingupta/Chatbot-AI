@@ -1,0 +1,39 @@
+# Core
+Django==4.2.9
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+
+# Authentication
+djangorestframework-simplejwt==5.3.1
+
+# Database
+psycopg2-binary==2.9.9
+
+# Environment
+python-decouple==3.8
+
+# AI / LLM
+openai==1.12.0
+google-generativeai==0.4.0
+
+# RAG / Vector
+langchain==0.1.9
+faiss-cpu==1.14.3
+sentence-transformers==3.0.0
+pypdf==4.0.2
+
+# Voice
+SpeechRecognition==3.10.1
+gTTS==2.5.1
+# openai-whisper  # install manually in Phase 6
+
+# Image / Emotion
+opencv-python==4.9.0.80
+
+# Utilities
+Pillow==10.2.0
+python-dotenv==1.0.1
+django-ratelimit==4.1.0
+
+# Development
+gunicorn==21.2.0

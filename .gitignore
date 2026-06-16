@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+venv/
+.env
+.env.*
+*.log
+db.sqlite3
+staticfiles/
+media/
+vector_store/
+node_modules/
+frontend/build/
+.DS_Store
+.vscode/
+.idea/
