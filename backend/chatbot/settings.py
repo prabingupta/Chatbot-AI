@@ -37,6 +37,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -148,3 +149,15 @@ GEMINI_API_KEY = config('GEMINI_API_KEY', default='')
 
 # ─── Vector Store ─────────────────────────────────────────────────────────────
 VECTOR_STORE_PATH = BASE_DIR.parent / 'vector_store'
+
+# ─── Production ───────────────────────────────────────────────────────────────
+import os, dj_database_url
+
+if os.environ.get('DATABASE_URL'):
+    DATABASES['default'] = dj_database_url.parse(os.environ['DATABASE_URL'])
+
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+CORS_ALLOWED_ORIGINS += [
+    'https://chatbot-ai.vercel.app',  # update after Vercel deploy
+]
