@@ -159,5 +159,5 @@ if os.environ.get('DATABASE_URL'):
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 CORS_ALLOWED_ORIGINS += [
-    'https://chatbot-ai.vercel.app',  # update after Vercel deploy
+    'https://chatbot-ai-red.vercel.app',  # update after Vercel deploy
 ]
