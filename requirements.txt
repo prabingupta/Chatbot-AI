@@ -31,7 +31,7 @@ gTTS==2.5.1
 opencv-python==4.9.0.80
 
 # Utilities
-Pillow==10.2.0
+Pillow==11.1.0
 python-dotenv==1.0.1
 django-ratelimit==4.1.0
 
