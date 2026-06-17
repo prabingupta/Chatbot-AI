@@ -1,3 +1,4 @@
+import ReactMarkdown from 'react-markdown';
 import React, { useState, useEffect, useRef } from 'react';
 import { chatAPI } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -7,7 +8,7 @@ import {
   User, Globe, ChevronDown, Menu, X
 } from 'lucide-react';
 
-// ── Message Bubble ────────────────────────────────────────────────────────────
+
 function MessageBubble({ message }) {
   const isUser = message.role === 'user';
   return (
@@ -16,7 +17,7 @@ function MessageBubble({ message }) {
         {isUser ? <User size={16} /> : <Bot size={16} />}
       </div>
       <div className="message__bubble">
-        <p>{message.content}</p>
+        <ReactMarkdown>{message.content}</ReactMarkdown>
         <span className="message__time">
           {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
         </span>
@@ -25,7 +26,7 @@ function MessageBubble({ message }) {
   );
 }
 
-// ── Typing Indicator ──────────────────────────────────────────────────────────
+
 function TypingIndicator() {
   return (
     <div className="message message--ai">
@@ -37,7 +38,7 @@ function TypingIndicator() {
   );
 }
 
-// ── Main Chat Page ────────────────────────────────────────────────────────────
+
 export default function Chat() {
   const { user, logout } = useAuth();
   const [sessions, setSessions] = useState([]);
@@ -123,13 +124,12 @@ export default function Chat() {
       const res = await chatAPI.sendMessage(text, activeSession?.id, language);
       const { session_id, user_message, ai_message } = res.data;
 
-      // Update session in sidebar
       if (!activeSession) {
         await loadSessions();
         setActiveSession({ id: session_id, title: text.slice(0, 50) });
       }
 
-      // Replace temp message + add AI response
+    
       setMessages((prev) => [
         ...prev.filter((m) => m.id !== tempUserMsg.id),
         user_message,
